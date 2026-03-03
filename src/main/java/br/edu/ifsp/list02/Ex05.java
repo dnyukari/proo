@@ -1,5 +1,7 @@
 package br.edu.ifsp.list02;
 
+import java.util.Scanner;
+
 /*
     Você está responsável pelo bolo de aniversário da sua priminha e decidiu que o bolo terá uma vela para cada ano da
     idade total dela. Quando ela assopra as velas, ela só é capaz de apagar apenas as velas mais altas. Sua tarefa é fazer
@@ -22,13 +24,41 @@ package br.edu.ifsp.list02;
 public class Ex05 {
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int idade = scanner.nextInt();
+        int[] velas = new int[idade];
+
+        for (int i = 0; i < idade; i++) {
+            velas[i] = scanner.nextInt();
+        }
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex05 ex05 = new Ex05();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex05.compute(velas));
+
     }
 
     int compute(int[] velas) {
-        int output = -1;
-        //put your logic here
-        return output;
+        int maior = velas[0];
+
+        for (int i = 1; i < velas.length; i++) {
+            if (velas[i] > maior) {
+                maior = velas[i];
+            }
+        }
+
+        int quantidade = 0;
+
+        // Contar quantas velas têm essa altura
+        for (int i = 0; i < velas.length; i++) {
+            if (velas[i] == maior) {
+                quantidade++;
+            }
+        }
+        return quantidade;
+
     }
 }

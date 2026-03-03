@@ -1,5 +1,7 @@
 package br.edu.ifsp.list01;
 
+import java.util.Scanner;
+
 /*
     Alan quer comprar limões para fazer uma limonada. Próximo da sua casa há um mercadinho que vende limões da seguinte
     forma: O primeiro limão é vendido por C centavos, o segundo por C − 1 centavos, o terceiro por C − 2 e assim
@@ -23,13 +25,32 @@ public class Ex08 {
 
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int N, C;
+        N = scanner.nextInt();
+        C = scanner.nextInt();
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex08 ex08 = new Ex08();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex08.compute(N, C));
     }
 
     int compute(int n, int c) {
-        int output = -1;
-        //put your logic here
-        return output;
+
+        int total = 0;
+        int preco = c;
+
+        for (int i = 0; i < n; i++) {
+            total += preco;
+
+            if (preco > 1) {
+                preco--;
+            }
+        }
+
+        return total;
     }
 }

@@ -1,5 +1,7 @@
 package br.edu.ifsp.list02;
 
+import java.util.Scanner;
+
 /*
     Todos os Natais o Papai Noel se prepara para embarcar em seu trenó todos os N presentes a serem entregues.
     A área em que os presentes ficam no trenó pode ser dividida em dois lados: o lado A e o lado B. Para que o trenó
@@ -31,13 +33,39 @@ package br.edu.ifsp.list02;
 public class Ex08 {
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int n = scanner.nextInt();
+        int[] gifts = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            gifts[i] = scanner.nextInt();
+        }
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex08 ex08 = new Ex08();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex08.compute(gifts));
     }
 
     String compute(int[] giftsWeights) {
-        String output = null;
-        //put your logic here
-        return output;
+        int pesoA = 0;
+        int pesoB = 0;
+
+        for (int peso : giftsWeights) {
+
+            if (pesoA <= pesoB) {
+                pesoA += peso;
+            } else {
+                pesoB += peso;
+            }
+
+            if (Math.abs(pesoA - pesoB) > 5) {
+                return "N";
+            }
+        }
+        return "S";
     }
 }
+

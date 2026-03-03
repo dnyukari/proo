@@ -1,5 +1,7 @@
 package br.edu.ifsp.list01;
 
+import java.util.Scanner;
+
 /*
     Osmar adora chocolates e vai para a loja com N dinheiro no bolso. O preço de cada chocolate é C.
     A loja oferece um desconto: para cada M embalagens que ele dá para a loja, ele ganha um chocolate grátis.
@@ -19,13 +21,32 @@ public class Ex04 {
 
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int N, C, M;
+        N = scanner.nextInt();
+        C = scanner.nextInt();
+        M = scanner.nextInt();
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex04 ex04 = new Ex04();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex04.compute(N, C, M));
     }
 
     int compute(int n, int c, int m) {
-        int output =  -1;
+
         //put your logic here
-        return output;
+
+        int qtdChocolate = n/c;
+        int qtdEmbalagem = qtdChocolate;
+
+        while (qtdEmbalagem >= m) {
+            qtdChocolate++;
+            qtdEmbalagem = qtdEmbalagem - m + 1;
+        }
+
+        return qtdChocolate;
     }
 }

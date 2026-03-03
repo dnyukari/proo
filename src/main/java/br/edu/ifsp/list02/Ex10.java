@@ -1,5 +1,7 @@
 package br.edu.ifsp.list02;
 
+import java.util.Scanner;
+
 /*
     Um robô possui um sensor de infravermelho para navegação e mapeamento que emite 181 feixes com um intervalo de um
     grau entre cada um deles (-90° na extrema-esquerda (feixe 0), 0° no centro (feixe 90) e 90° na extrema direita
@@ -31,13 +33,36 @@ package br.edu.ifsp.list02;
 public class Ex10 {
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int x = scanner.nextInt();
+        int y = scanner.nextInt();
+        int a = scanner.nextInt();
+        int f = scanner.nextInt();
+        int d = scanner.nextInt();
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex10 ex10 = new Ex10();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex10.compute(x, y, a, f, d));
     }
 
     String compute(int x, int y, int a, int f, int d) {
-        String output = null;
-        //put your logic here
-        return output;
+
+        if (f < 0 || f > 180 || d < 0 || d > 8) {
+            return "Erro";
+        }
+
+        int anguloFeixe = f - 90;
+
+        int anguloTotal = a + anguloFeixe;
+
+        double rad = Math.toRadians(anguloTotal);
+
+        int x2 = (int) Math.round(x + d * Math.cos(rad));
+        int y2 = (int) Math.round(y + d * Math.sin(rad));
+
+        return "(" + x2 + "," + y2 + ")";
     }
 }

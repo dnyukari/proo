@@ -1,5 +1,7 @@
 package br.edu.ifsp.list02;
 
+import java.util.Scanner;
+
 /*
     Clara está organizando as fotos da sua última viagem num álbum de fotos. Como ela tem muitas fotos, para economizar
     páginas do álbum ela quer colar duas fotos por página do álbum.
@@ -42,13 +44,51 @@ package br.edu.ifsp.list02;
 public class Ex07 {
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        int x = scanner.nextInt();
+        int y = scanner.nextInt();
+
+        int l1 = scanner.nextInt();
+        int h1 = scanner.nextInt();
+
+        int l2 = scanner.nextInt();
+        int h2 = scanner.nextInt();
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex07 ex07 = new Ex07();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex07.compute(x, y, l1, h1, l2, h2));
     }
 
     String compute(int x, int y, int l1, int h1, int l2, int h2) {
-        String output = null;
-        //put your logic here
-        return output;
+        int[][] foto1 = {
+                {l1, h1},
+                {h1, l1}
+        };
+
+        int[][] foto2 = {
+                {l2, h2},
+                {h2, l2}
+        };
+
+        for (int[] f1 : foto1) {
+            for (int[] f2 : foto2) {
+
+                int w1 = f1[0], h1r = f1[1];
+                int w2 = f2[0], h2r = f2[1];
+
+                if (w1 + w2 <= x && Math.max(h1r, h2r) <= y) {
+                    return "S";
+                }
+
+                if (h1r + h2r <= y && Math.max(w1, w2) <= x) {
+                    return "S";
+                }
+            }
+        }
+
+        return "N";
     }
 }

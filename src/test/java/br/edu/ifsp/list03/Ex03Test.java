@@ -1,5 +1,6 @@
 package br.edu.ifsp.list03;
 
+import br.edu.ifsp.list02.Ex03;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 

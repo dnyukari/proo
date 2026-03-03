@@ -1,5 +1,7 @@
 package br.edu.ifsp.list01;
 
+import java.util.Scanner;
+
 /*
     Sabe-se que uma lata de tinta tem um custo C e é capaz de pintar uma área de M metros quadrados.
     Faça um programa que leia a largura L, a altura A de uma parede, o valor C de uma lata de tinta e
@@ -23,13 +25,37 @@ public class Ex06 {
 
     public static void main(String[] args) {
         //Leia o input
+        Scanner scanner = new Scanner(System.in);
+
+        double L = scanner.nextDouble();
+        double A = scanner.nextDouble();
+        double C = scanner.nextDouble();
+        int M = scanner.nextInt();
+
         //Crie uma variável do tipo deste arquivo. Exemplo: Ex02 ex = new Ex02();
+        Ex06 ex06 = new Ex06();
+
         //Escreva o resultado da chamada do método compute() aqui
+        System.out.println(ex06.compute(L, A, C, M));
     }
 
     String compute(double L, double a, double c, double m) {
-        String output = null;
+
         //put your logic here
-        return output;
+
+        double area, custoTotal;
+        int qtdLatas;
+
+        area = L * a;
+        qtdLatas = (int)(area/m);
+
+        if (area % m != 0) {
+            qtdLatas++;
+        }
+
+        custoTotal = qtdLatas * c;
+
+        return qtdLatas + " " + String.format("%.2f", custoTotal);
+
     }
 }
